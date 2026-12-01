@@ -25,7 +25,7 @@
       :root {
         --deep: #1e5a6b;
         --deep-ink: #123c47;
-        --blue: #3e85a0;
+        --blue: #28657b;
         --blush: #e9d3cf;
         --peach: #d89e7f;
         --caramel: #bc7c46;
@@ -40,7 +40,7 @@
         box-sizing: border-box;
       }
       html {
-        scroll-behavior: smooth;
+        scroll-padding-top: 7rem;
       }
       body {
         margin: 0;
@@ -59,6 +59,10 @@
       a {
         color: var(--blue);
       }
+      a:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 4px;
+      }
       .wrap {
         max-width: 1040px;
         margin: 0 auto;
@@ -70,8 +74,7 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        background: rgba(252, 250, 246, 0.86);
-        backdrop-filter: saturate(160%) blur(8px);
+        background: var(--sand);
         border-bottom: 1px solid #e3ded4;
       }
       .nav {
@@ -288,13 +291,6 @@
         border: 1px solid #dfe7e9;
         display: block;
       }
-      /* The panels are silent, looping demos, so they autoplay. Anyone who has asked the OS for
-         less motion gets the poster frame and nothing moving. */
-      @media (prefers-reduced-motion: reduce) {
-        .panel video {
-          animation: none;
-        }
-      }
       .panel figcaption {
         max-width: 660px;
         margin: 16px auto 0;
@@ -455,8 +451,8 @@
       .disclaimer {
         max-width: 720px;
         margin: 10px auto 0;
-        font-size: 12.5px;
-        color: #8a9599;
+        font-size: 14px;
+        color: var(--ink-muted);
       }
     </style>
   </head>
@@ -477,13 +473,11 @@
     <main id="top">
       <section class="hero">
         <div class="wrap">
-          <p class="eyebrow">Midwife-centered EHR</p>
           <h1>The chart that works the way midwives do.</h1>
           <p class="lead">
-            Zoetic Care is a calm, secure electronic health record and practice
-            platform for Midwifery Professionals — prenatal to postpartum
-            charting, e-signed consent, scheduling and self-pay billing — on the
-            web and in your pocket on iOS and Android.
+            Zoetic Care brings charting, e-signed consent, scheduling, and
+            self-pay billing together for midwives. It runs on the web, iPhone,
+            and Android.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact">Request a walkthrough</a>
@@ -634,7 +628,7 @@
               <input type="radio" name="sc" id="sc6" />
               <label for="sc6">The practice TV</label>
               <input type="radio" name="sc" id="sc7" />
-              <label for="sc7">In your pocket</label>
+              <label for="sc7">Mobile apps</label>
 
               <figure class="panel" data-for="sc1">
                 <video
@@ -642,8 +636,8 @@
                   poster="media/roster.jpg"
                   width="960"
                   height="540"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="The client list with obstetric summaries, urgent messages and today's telehealth visits"
@@ -663,8 +657,8 @@
                   poster="media/charting.jpg"
                   width="960"
                   height="540"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="Charting an active labor with the stage-aware entry composer"
@@ -683,8 +677,8 @@
                   poster="media/quality.jpg"
                   width="960"
                   height="540"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="Quality dashboard showing outcome rates beside MANA reference figures"
@@ -702,8 +696,8 @@
                   poster="media/governance.jpg"
                   width="960"
                   height="540"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="Owner governance view with the tamper-evident audit chain and compliance registers"
@@ -721,8 +715,8 @@
                   poster="media/portal.jpg"
                   width="960"
                   height="570"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="The client portal in the mobile app: pregnancy status, telehealth check-in, documents awaiting signature, stage-matched education and the birth plan"
@@ -742,8 +736,8 @@
                   poster="media/tv-display.jpg"
                   width="960"
                   height="540"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="One paired television switching between its three modes: waiting-room slideshow, practice outcomes dashboard, and a live plain-language care update for the client's family in a visit room"
@@ -765,14 +759,14 @@
                   poster="media/in-your-pocket.jpg"
                   width="960"
                   height="570"
+                  controls
                   muted
-                  loop
                   playsinline
                   preload="none"
                   aria-label="Finding a client by name on iPhone and opening her chart, then the same chart open on an Android Pixel"
                 ></video>
                 <figcaption>
-                  <strong>The same practice, in your pocket.</strong> iOS and
+                  <strong>The same chart on iPhone and Android.</strong> iOS and
                   Android are both real native apps, not a shrunken web page.
                   Type a name, the caseload narrows, and the chart is in your
                   hand &mdash; first on iPhone, then the same record on a Pixel.
@@ -814,18 +808,11 @@
     </footer>
 
     <script>
-      // The showcase is CSS-only tabs; this exists so the panels behave like demos without making a
-      // first visit pay for all seven. Each <video> ships with a poster and NO src, so only the
-      // SELECTED panel ever fetches its file — switching tabs attaches that one, once. `autoplay`
-      // cannot do this: it overrides preload="none" and pulls every panel, measured at 3.2 MB on
-      // arrival versus ~334 KB here.
+      // Only the selected demo gets a source, and playback starts from its controls.
       (function () {
         var vids = [].slice.call(
           document.querySelectorAll(".showcase .panel video"),
         );
-        var still = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
         function sync() {
           vids.forEach(function (v) {
             var shown = getComputedStyle(v.parentNode).display !== "none";
@@ -835,9 +822,6 @@
             }
             if (!v.getAttribute("src"))
               v.setAttribute("src", v.getAttribute("data-src"));
-            if (still) return; // reduced motion: attach the frame, never animate it
-            var p = v.play();
-            if (p && p.catch) p.catch(function () {}); // refused → the poster stays, silently
           });
         }
         [].forEach.call(
