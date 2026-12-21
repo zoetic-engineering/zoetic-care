@@ -201,7 +201,8 @@
           authenticator secret or a passkey’s public data.
         </li>
         <li>
-          Licenses, certificates and training, with their numbers and dates.
+          Licenses, certificates and training, with their numbers and dates, and
+          an uploaded copy of a certificate, if staff add one.
         </li>
         <li>Which version of the terms was accepted, by whom and when.</li>
         <li>
@@ -295,9 +296,10 @@
       <p>
         Care is built to keep its servers, database and files on Microsoft
         Azure. The phone app is built to connect to Care over HTTPS, which
-        encrypts data on its way. The text of messages between clients and staff
-        is encrypted when it is stored. Care is not end-to-end encrypted: its
-        servers can read chart data.
+        encrypts data on its way. Care encrypts the body of each message between
+        clients and staff when it stores it. It does not do this for the subject
+        line of a conversation. Care is not end-to-end encrypted: its servers
+        can read chart data.
       </p>
       <h3>On the phone and in the browser</h3>
       <p>
@@ -306,6 +308,12 @@
         and keeps the key in the phone’s secure storage. It sends the changes to
         Care when the connection returns. Unsent changes stay encrypted on the
         phone after you sign out, so that you can sign back in and finish.
+      </p>
+      <p>
+        When you export a PDF from the phone app, the app writes the file to the
+        phone’s temporary storage without encrypting it. On an iPhone, the app
+        deletes that file before it opens the share screen. On Android, the last
+        exported PDF stays there until the next export replaces it.
       </p>
       <p>
         The web version also keeps unsent chart changes in the browser,
@@ -381,6 +389,11 @@
           A practice can connect outside systems, such as another health app, an
           audit log system, a calendar app for license dates or a TV display.
         </li>
+        <li>
+          A practice can register an outside health app. A client can then
+          approve or refuse that app’s request to read their own record or to
+          submit an intake form for them.
+        </li>
       </ul>
 
       <h2 id="payment">Payment</h2>
@@ -411,11 +424,22 @@
         everyone in the room has said yes. The phone turns the sound into text
         by itself. A model that runs on the phone then writes a draft of the
         note. The phone downloads the model files on Wi-Fi from hosting that we
-        choose, and that download carries no client data. The sound is encrypted
-        on the phone and deleted once the text is saved. The text is encrypted
-        on the phone and deleted after the note is signed. Neither one is
-        uploaded: only the note that the midwife signs, and technical details
-        about how it was made, go to Care.
+        choose, and that download carries no client data.
+      </p>
+      <p>
+        The sound is saved encrypted on the phone as it is recorded. To turn it
+        into text, the phone makes a temporary audio file that is not encrypted.
+        Both are deleted once the text is saved. If that step fails, the
+        encrypted recording stays on the phone for another try. If the app
+        closes before the step ends, the encrypted recording stays, and the
+        temporary unencrypted file can stay too. What stays is deleted when
+        another try succeeds, the midwife discards it, consent is withdrawn, or
+        the app is next opened after the retry period ends.
+      </p>
+      <p>
+        The text is encrypted on the phone and deleted after the note is signed.
+        Neither the sound nor the text is uploaded: only the note that the
+        midwife signs, and technical details about how it was made, go to Care.
       </p>
 
       <h2 id="keep">How long records are kept, and what deletion does</h2>
@@ -434,16 +458,18 @@
       <ul>
         <li>
           <strong>Removed:</strong> the sign-in email, password and
-          authenticator secret, and all open sessions. For staff, the account’s
-          phone number and passkeys are removed too.
+          authenticator secret on the account, and all open sessions. For staff,
+          the account’s phone number and passkeys are removed too.
         </li>
         <li>
           <strong>Not removed:</strong> client records, the record of actions,
           and the staff name that shows who wrote an entry. The rest of the
           staff profile also stays, including role, credential type, NPI, states
           of practice, and license, certificate and training records. The record
-          of who accepted the terms stays too. A client’s contact details in the
-          practice’s chart also stay.
+          of who accepted the terms stays too. If the practice started an access
+          review while a staff account was active, that review keeps a copy of
+          the staff member’s name, email address and role. A client’s contact
+          details in the practice’s chart also stay.
         </li>
       </ul>
       <h3>When a practice closes its account</h3>
