@@ -7,7 +7,7 @@ this dot-directory isn't skipped).
 ## Present now
 
 - **`apple-app-site-association`** (no extension, `application/json`)
-  - `webcredentials` → **iOS passkeys** (WebAuthn RP = `zoetic.care`) for `V46GH2Q974.com.zoetic.care`.
+  - `webcredentials` → **iOS passkeys** (WebAuthn RP = `zoetic.care`) for `Z2S29RT9Y3.solutions.zoetic.care`.
   - `applinks` → **Universal Links**: `/invite/*`, `/portal/*`, `/app/*` open in the app (Patient
     Portal claim links, magic links).
 - **`assetlinks.json`** — Android Digital Asset Links: `get_login_creds` (**Android passkeys /

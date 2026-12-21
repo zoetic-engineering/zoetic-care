@@ -1,11 +1,11 @@
 {
   "webcredentials": {
-    "apps": ["V46GH2Q974.com.zoetic.care"]
+    "apps": ["Z2S29RT9Y3.solutions.zoetic.care"]
   },
   "applinks": {
     "details": [
       {
-        "appIDs": ["V46GH2Q974.com.zoetic.care"],
+        "appIDs": ["Z2S29RT9Y3.solutions.zoetic.care"],
         "components": [
           { "/": "/invite/*", "comment": "Patient Portal claim/invite links open in the app" },
           { "/": "/portal/*", "comment": "Patient Portal deep links" },
