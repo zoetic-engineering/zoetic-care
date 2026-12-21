@@ -223,6 +223,13 @@
           incident reports.
         </li>
         <li>
+          Sensitive intake answers, if the practice or client gives them:
+          ancestry or ethnicity, genetic screening results, sexually transmitted
+          infections, mental health history and treatment, eating disorders,
+          tobacco, alcohol and other substance use, work, housing, access to
+          food, and safety at home and in relationships.
+        </li>
+        <li>
           Emergency contacts and insurance details, including the insured
           person’s name, birth date and member number.
         </li>
@@ -353,8 +360,8 @@
         </li>
         <li>
           <strong>Amazon Web Services</strong> sends email and text messages to
-          clients, and service notices to practices. It receives the email
-          address or phone number and the message. An appointment reminder by
+          clients and to practice staff. It receives the person’s email address
+          or phone number and the message. An appointment reminder by
           email holds the client’s first name, the kind of appointment and its
           time. A reminder by text leaves those out, and it goes only to a
           client who confirmed the number and turned texts on.
@@ -398,9 +405,10 @@
 
       <h2 id="payment">Payment</h2>
       <p>
-        The practice pays for Care on a payment page run by Stripe, which opens
-        in the browser. The phone app has no field for a card number, so card
-        details go from the browser to Stripe. Care sends Stripe a practice ID,
+        Care is built to take the practice’s payment on a payment page run by
+        Stripe, which opens in the browser. The phone app has no field for a
+        card number. The card and billing details typed on that page go from the
+        browser to Stripe, not through Care. Care sends Stripe a practice ID,
         the staff roles, the number of seats and the price. Client records are
         not part of that request. Care keeps the practice’s Stripe customer and
         subscription IDs, and a receipt of each paid invoice with its amount,
@@ -438,8 +446,9 @@
       </p>
       <p>
         The text is encrypted on the phone and deleted after the note is signed.
-        Neither the sound nor the text is uploaded: only the note that the
-        midwife signs, and technical details about how it was made, go to Care.
+        Neither the sound nor the text is uploaded. The note that the midwife
+        signs, technical details about how it was made, and the record of each
+        person’s answer go to Care.
       </p>
 
       <h2 id="keep">How long records are kept, and what deletion does</h2>
